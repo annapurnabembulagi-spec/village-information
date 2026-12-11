@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="village.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GramKisan - Village Farmer Information Portal</title>
+</head>
+<body>
+
+   
+    <script src="village.js"></script>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">🌾 GramKisan Portal</div>
+        <p class="subtitle">Empowering Village Farmers with Crop Data, Mandi Rates & Schemes</p>
+        <nav>
+            <button class="nav-btn active" onclick="showSection('crops')">🌱 Crop Info</button>
+            <button class="nav-btn" onclick="showSection('market')">📊 Market Prices</button>
+            <button class="nav-btn" onclick="showSection('resources')">🚜 Resources & Schemes</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 1: CROP INFORMATION -->
+        <section id="crops" class="active-section">
+            <div class="section-header">
+                <h2>Crop Cultivation Guide</h2>
+                <div class="filters">
+                    <input type="text" id="cropSearch" placeholder="Search crop (e.g., Wheat, Rice)..." onkeyup="filterCrops()">
+                    <select id="seasonFilter" onchange="filterCrops()">
+                        <option value="All">All Seasons</option>
+                        <option value="Kharif">Kharif (Monsoon)</option>
+                        <option value="Rabi">Rabi (Winter)</option>
+                        <option value="Zaid">Zaid (Summer)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="cropContainer" class="card-grid">
+                <!-- Crop cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: MARKET PRICES (MANDI RATES) -->
+        <section id="market" class="hidden-section">
+            <div class="section-header">
+                <h2>Daily Mandi Market Prices (₹ / Quintal)</h2>
+                <input type="text" id="marketSearch" placeholder="Search commodity or mandi..." onkeyup="filterMarket()">
+            </div>
+
+            <!-- Profit Estimator Tool -->
+            <div class="calculator-box">
+                <h3>💰 Quick Harvest Value Calculator</h3>
+                <div class="calc-inputs">
+                    <select id="calcCropSelect"></select>
+                    <input type="number" id="calcQty" placeholder="Quantity in Quintals" min="1" value="10">
+                    <button onclick="calculateEarnings()">Calculate</button>
+                </div>
+                <p id="calcResult">Estimated Value: <strong>₹ 22,750</strong></p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop / Commodity</th>
+                            <th>Mandi Market</th>
+                            <th>Min Price (₹)</th>
+                            <th>Max Price (₹)</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marketTableBody">
+                        <!-- Market rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 3: FARMING RESOURCES & SCHEMES -->
+        <section id="resources" class="hidden-section">
+            <h2>Government Schemes & Farming Resources</h2>
+            <div class="card-grid">
+                <div class="resource-card">
+                    <span class="badge">Financial Support</span>
+                    <h3>PM-KISAN Samman Nidhi</h3>
+                    <p>Direct income support of ₹6,000 per year in three equal installments to all landholding farmer families.</p>
+                    <button onclick="alert('Helpline: 155261 | Official Portal: pmkisan.gov.in')">View Details</button>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge">Crop Insurance</span>
+                    <h3>Pradhan Mantri Fasal Bima Yojana</h3>
+                    <p>Comprehensive insurance cover against crop failure due to natural calamities, pests, and diseases.</p>
+                    <button onclick="alert('Premium: 2% for Kharif, 1.5% for Rabi crops. Apply at your nearest bank or CSC.')">View Details</button>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge">Soil & Fertilizer</span>
+                    <h3>Soil Health Card Scheme</h3>
+                    <p>Get your farm soil tested every 2 years to know exact nutrient deficiencies and recommended fertilizer doses.</p>
+                    <button onclick="alert('Contact your Village Gram Panchayat or Krishi Vigyan Kendra (KVK) for free soil testing.')">View Details</button>
+                </div>
+
+                <div class="resource-card">
+                    <span class="badge">Emergency Helpline</span>
+                    <h3>Kisan Call Center (KCC)</h3>
+                    <p>24x7 toll-free agricultural advice in your local language from farming experts.</p>
+                    <button class="call-btn" onclick="alert('Dial 1800-180-1551 (Toll-Free across India)')">📞 Call 1800-180-1551</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Detailed Crop Information -->
+    <div id="cropModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Crop Name</h2>
+            <p id="modalSeason" class="tag"></p>
+            <div class="modal-details">
+                <p><strong>🌱 Ideal Soil:</strong> <span id="modalSoil"></span></p>
+                <p><strong>💧 Water Requirement:</strong> <span id="modalWater"></span></p>
+                <p><strong>⏱️ Harvest Duration:</strong> <span id="modalDuration"></span></p>
+                <p><strong>🧪 Fertilizer Tip:</strong> <span id="modalFertilizer"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 GramKisan Village Portal | Academic Web Development Project</p>
+    </footer>
+
+</body>
+</html>
